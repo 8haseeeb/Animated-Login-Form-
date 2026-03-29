@@ -1,0 +1,295 @@
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-light: #1c1f24;
+    --lamp-off: #e0e0e0;
+    --lamp-on: #fff7ae;
+    --glow-color: rgba(255, 247, 174, 0.4);
+    --text-main: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    transition: background-color 0.8s ease;
+}
+
+.main-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 10%;
+}
+
+/* --- Lamp Styling --- */
+.lamp-section {
+    position: relative;
+    width: 40%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lamp-wrapper {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.lamp {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.lamp-head {
+    width: 220px;
+    height: 100px;
+    background-color: var(--lamp-off);
+    border-radius: 110px 110px 0 0;
+    position: relative;
+    z-index: 5;
+    transition: background-color 0.4s ease;
+}
+
+.lamp-neck {
+    width: 20px;
+    height: 200px;
+    background-color: var(--lamp-off);
+    transition: background-color 0.4s ease;
+}
+
+.lamp-base {
+    width: 160px;
+    height: 15px;
+    background-color: var(--lamp-off);
+    border-radius: 10px 10px 0 0;
+    transition: background-color 0.4s ease;
+}
+
+/* Pull String */
+.lamp-string {
+    position: absolute;
+    right: 40px;
+    top: 90px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.string-line {
+    width: 2px;
+    height: 80px;
+    background-color: #666;
+    transition: height 0.2s ease;
+}
+
+.string-knob {
+    width: 14px;
+    height: 14px;
+    background-color: #d39c6b;
+    border-radius: 50%;
+    margin-top: -2px;
+}
+
+/* Light & Glow */
+.lamp-glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Lamp States */
+body.lamp-on {
+    background-color: var(--bg-light);
+}
+
+body.lamp-on .lamp-head,
+body.lamp-on .lamp-neck,
+body.lamp-on .lamp-base {
+    background-color: var(--lamp-on);
+}
+
+body.lamp-on .lamp-glow {
+    opacity: 1;
+}
+
+/* --- Login Form Styling --- */
+.login-section {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    visibility: hidden;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 520px; /* Fixed minimum height to keep it consistent */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.login-card.register-mode {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.login-card.register-mode .card-content h1 {
+    margin-bottom: 20px;
+}
+
+.login-card.register-mode .input-group {
+    margin-bottom: 15px;
+}
+
+.login-card.register-mode .toggle-container {
+    margin-top: 15px;
+}
+
+body.lamp-on .login-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    visibility: visible;
+}
+
+.card-content h1 {
+    color: var(--text-main);
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 8px;
+    margin-left: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: rgba(255, 247, 174, 0.4);
+}
+
+.btn-signin {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--lamp-off);
+    color: #333;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-signin:hover {
+    background-color: var(--lamp-on);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-signin:active {
+    transform: translateY(0);
+}
+
+.toggle-container {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.toggle-container p {
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+.toggle-container a {
+    color: var(--lamp-on);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: color 0.3s ease;
+}
+
+.toggle-container a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .main-container {
+        flex-direction: column;
+        padding: 5% 0;
+    }
+    .lamp-section {
+        width: 100%;
+        height: 40%;
+    }
+    .login-section {
+        width: 100%;
+    }
+    .lamp-wrapper {
+        transform: scale(0.8);
+    }
+}
